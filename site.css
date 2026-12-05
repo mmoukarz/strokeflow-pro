@@ -1,0 +1,152 @@
+/* StrokeFlow Notes: the pages behind the App Store listing. No scripts, nothing loaded from elsewhere. */
+
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("fonts/BarlowCondensed-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --ground: #f2f2f3;
+  --paper: #ffffff;
+  --ink: #1d2d3d;
+  --text: #2b3a4a;
+  --quiet: #586675;
+  --link: #3e6590;
+  --rule: rgba(89, 128, 166, 0.38);
+  --edge: rgba(29, 45, 61, 0.1);
+  --highlighter: rgba(255, 221, 64, 0.62);
+  --margin: clamp(1.25rem, 6vw, 4.5rem);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #121a22;
+    --paper: #18232e;
+    --ink: #b5d9fd;
+    --text: #dbe5ee;
+    --quiet: #9aabbb;
+    --link: #94bce3;
+    --rule: rgba(148, 188, 227, 0.32);
+    --edge: rgba(181, 217, 253, 0.12);
+    --highlighter: rgba(255, 221, 64, 0.26);
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+}
+
+.frame {
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: 0 clamp(0rem, 3vw, 1.5rem) 3rem;
+}
+
+/* The wordmark is live text in the app's own face, as it is inside the app. */
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 1.75rem var(--margin) 1.25rem;
+}
+
+.wordmark {
+  font: 700 2rem/1 "Barlow Condensed", "Arial Narrow", sans-serif;
+  letter-spacing: 0.005em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.masthead nav { display: flex; gap: 1.5rem; }
+
+/* The sheet: a page lying on the app's ground, with a notebook's margin line down its left side. */
+.sheet {
+  position: relative;
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  border-radius: 0.875rem;
+  padding: clamp(2rem, 6vw, 3.5rem) var(--margin) clamp(2.5rem, 6vw, 4rem);
+}
+
+.sheet::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--margin) - clamp(0.7rem, 2.4vw, 1.75rem));
+  width: 1.5px;
+  background: var(--rule);
+}
+
+.sheet > * { max-width: 38rem; }
+
+h1, h2 {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-weight: 700;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 8vw, 3.5rem);
+  line-height: 1.02;
+  margin: 0 0 0.75rem;
+}
+
+h2 {
+  font-size: 1.625rem;
+  line-height: 1.15;
+  margin: 2.5rem 0 0.5rem;
+}
+
+p, ul { margin: 0 0 1rem; }
+
+ul { padding-left: 1.2rem; }
+
+li { margin-bottom: 0.4rem; }
+
+.dated { color: var(--quiet); font-size: 0.9375rem; }
+
+.lede { font-size: 1.1875rem; line-height: 1.55; margin: 1.5rem 0 0; }
+
+/* One pass of the highlighter over the sentence that matters most on the page. */
+mark {
+  color: inherit;
+  background: linear-gradient(100deg, transparent 0.4%, var(--highlighter) 1.6%, var(--highlighter) 98.2%, transparent 99.6%);
+  padding: 0.08em 0.3em;
+  margin: 0 -0.3em;
+  border-radius: 0.5em 0.2em 0.6em 0.25em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+a { color: var(--link); text-decoration-thickness: 0.06em; text-underline-offset: 0.18em; }
+
+a:hover { text-decoration-thickness: 0.12em; }
+
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 2px; }
+
+.path { font-weight: 600; color: var(--ink); }
+
+.colophon {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  padding: 1.5rem var(--margin) 0;
+  color: var(--quiet);
+  font-size: 0.9375rem;
+}
+
+.colophon span { margin-right: auto; }
